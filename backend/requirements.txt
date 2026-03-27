@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+qiskit
+qiskit-aer
+pennylane
+numpy
+scipy
+pandas
+pydantic
+httpx

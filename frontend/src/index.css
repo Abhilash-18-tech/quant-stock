@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary:   #060810;
+  --bg-card:      #0d1117;
+  --bg-elevated:  #161b27;
+  --border:       rgba(92, 124, 250, 0.15);
+  --accent:       #5c7cfa;
+  --accent-glow:  rgba(92, 124, 250, 0.25);
+  --text-primary: #e8ecf4;
+  --text-muted:   #8b95aa;
+  --green:        #20c997;
+  --amber:        #f59f00;
+  --red:          #fa5252;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Glassmorphism card ─────────────────────────────────────────── */
+.glass-card {
+  background: rgba(13, 17, 23, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.glass-card:hover {
+  border-color: rgba(92, 124, 250, 0.3);
+  box-shadow: 0 8px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(92, 124, 250, 0.1);
+}
+
+/* ── Quantum glow button ─────────────────────────────────────────── */
+.btn-quantum {
+  background: linear-gradient(135deg, #4c6ef5 0%, #7048e8 100%);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 24px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(76, 110, 245, 0.4);
+}
+.btn-quantum::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  border-radius: inherit;
+}
+.btn-quantum:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(76, 110, 245, 0.55);
+}
+.btn-quantum:active:not(:disabled) { transform: translateY(0); }
+.btn-quantum:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Spinner ────────────────────────────────────────────────────── */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255,255,255,0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Pulse dot ──────────────────────────────────────────────────── */
+.pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(32, 201, 151, 0.4);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(32, 201, 151, 0.4); }
+  70%  { box-shadow: 0 0 0 10px rgba(32, 201, 151, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(32, 201, 151, 0); }
+}
+
+/* ── Tab bar ────────────────────────────────────────────────────── */
+.tab-bar { display: flex; gap: 4px; }
+.tab-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tab-btn:hover { color: var(--text-primary); background: var(--bg-elevated); }
+.tab-btn.active {
+  color: var(--accent);
+  background: rgba(92, 124, 250, 0.12);
+  border-color: rgba(92, 124, 250, 0.3);
+}
+
+/* ── Badge ──────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-quantum { background: rgba(92,124,250,0.15); color: #91a7ff; border: 1px solid rgba(92,124,250,0.3); }
+.badge-classical { background: rgba(32,201,151,0.12); color: #63e6be; border: 1px solid rgba(32,201,151,0.3); }
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
